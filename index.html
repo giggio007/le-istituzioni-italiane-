@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Istituzioni dello Stato Italiano</title>
+    <style>
+        /* Reset e stili base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --verde-italia: #008C45;
+            --bianco-italia: #FFFFFF;
+            --rosso-italia: #CD212A;
+            --grigio-chiaro: #f5f5f5;
+            --grigio-scuro: #333333;
+        }
+
+        body {
+            background-color: var(--grigio-chiaro);
+            color: var(--grigio-scuro);
+            line-height: 1.6;
+        }
+
+        /* Header e navigazione */
+        header {
+            background: linear-gradient(to right, var(--verde-italia), var(--bianco-italia), var(--rosso-italia));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            margin-left: 10px;
+            color: var(--grigio-scuro);
+        }
+
+        .flag-stripes {
+            display: flex;
+            width: 30px;
+            height: 20px;
+        }
+
+        .stripe {
+            height: 100%;
+            flex: 1;
+        }
+
+        .stripe.green {
+            background-color: var(--verde-italia);
+        }
+
+        .stripe.white {
+            background-color: var(--bianco-italia);
+        }
+
+        .stripe.red {
+            background-color: var(--rosso-italia);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav li {
+            margin-left: 1.5rem;
+        }
+
+        nav a {
+            color: var(--grigio-scuro);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        nav a.active {
+            background-color: var(--bianco-italia);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Contenuto principale */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            min-height: calc(100vh - 200px);
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--verde-italia);
+        }
+
+        .page-header h2 {
+            font-size: 2rem;
+            color: var(--verde-italia);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-content {
+            background-color: var(--bianco-italia);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .card {
+            background-color: var(--bianco-italia);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--verde-italia);
+        }
+
+        .card.red-accent {
+            border-left-color: var(--rosso-italia);
+        }
+
+        .card h3 {
+            color: var(--verde-italia);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            margin-bottom: 1rem;
+        }
+
+        .card ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card li {
+            margin-bottom: 0.5rem;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .institution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--grigio-scuro);
+            color: var(--bianco-italia);
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-logo h3 {
+            margin-left: 10px;
+        }
+
+        .footer-info {
+            text-align: right;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav li {
+                margin: 0.5rem;
+            }
+            
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .footer-info {
+                text-align: center;
+                margin-top: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="flag-stripes">
+                    <div class="stripe green"></div>
+                    <div class="stripe white"></div>
+                    <div class="stripe red"></div>
+                </div>
+                <h1>Istituzioni Italiane</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="parlamento">Parlamento</a></li>
+                    <li><a href="#" class="nav-link" data-page="presidente">Presidente</a></li>
+                    <li><a href="#" class="nav-link" data-page="governo">Governo</a></li>
+                    <li><a href="#" class="nav-link" data-page="magistratura">Magistratura</a></li>
+                    <li><a href="#" class="nav-link" data-page="autonomie">Autonomie</a></li>
+                    <li><a href="#" class="nav-link" data-page="altri-organi">Altri Organi</a></li>
+                    <li><a href="#" class="nav-link" data-page="conclusioni">Conclusioni</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="page-header">
+                <h2>Le Istituzioni dello Stato Italiano</h2>
+            </div>
+            <div class="page-content">
+                <div class="card">
+                    <p>Lo Stato italiano si configura come una <strong>Repubblica parlamentare</strong>, un modello di governo democratico fondato sui principi di sovranità popolare e lavoro, come solennemente proclamato dalla Costituzione della Repubblica Italiana, entrata in vigore il 1° gennaio 1948.</p>
+                    
+                    <p>Questa architettura istituzionale si articola in una pluralità di organi e poteri distinti, conformemente al principio cardine della <strong>separazione dei poteri</strong> legislativo, esecutivo e giudiziario.</p>
+                    
+                    <p>Tale suddivisione è stata concepita per prevenire l'accentramento del potere e garantire un sistema di <strong>"pesi e contrappesi" (checks and balances)</strong> che assicuri la tutela delle libertà individuali e il corretto funzionamento della democrazia.</p>
+                    
+                    <p>Ciascun potere ha funzioni specifiche e autonome, pur operando in un contesto di collaborazione e controllo reciproco, essenziale per la stabilità e l'efficacia dell'ordinamento giuridico.</p>
+                </div>
+                
+                <div class="institution-grid">
+                    <div class="card">
+                        <h3>Parlamento</h3>
+                        <p>Organo legislativo per eccellenza, depositario della sovranità popolare e fulcro della rappresentanza democratica.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Presidente della Repubblica</h3>
+                        <p>La più alta carica dello Stato, figura di garanzia e custode della Costituzione.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Governo</h3>
+                        <p>Organo che detiene il potere esecutivo e l'indirizzo politico dello Stato.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Magistratura</h3>
+                        <p>Ordine autonomo e indipendente preposto all'applicazione della legge e alla tutela dei diritti.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Parlamento Page -->
+        <section id="parlamento" class="page">
+            <div class="page-header">
+                <h2>Il Parlamento: Cuore della Democrazia Italiana</h2>
+            </div>
+            <div class="page-content">
+                <div class="card">
+                    <p>Il Parlamento italiano è l'organo legislativo per eccellenza, depositario della sovranità popolare e fulcro della rappresentanza democratica. È composto da due Camere, con funzioni in gran parte paritarie, che operano secondo il sistema del <strong>bicameralismo perfetto</strong>.</p>
+                </div>
+                
+                <div class="two-columns">
+                    <div class="card">
+                        <h3>Camera dei Deputati</h3>
+                        <p>La Camera dei Deputati è composta da <strong>400 deputati</strong> eletti a suffragio universale e diretto dai cittadini italiani che abbiano compiuto i 18 anni di età. La sua sede storica è lo splendido <strong>Palazzo Montecitorio</strong> a Roma.</p>
+                        <p>La Camera svolge un ruolo fondamentale nel processo legislativo, nell'indirizzo politico del Governo e nella funzione di controllo sull'operato dell'esecutivo. I deputati rappresentano la Nazione e non sono vincolati da mandato imperativo.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Senato della Repubblica</h3>
+                        <p>Il Senato della Repubblica è composto da <strong>200 senatori</strong> eletti dai cittadini che abbiano compiuto i 25 anni. A questi si aggiungono i <strong>senatori a vita</strong>, nominati dal Presidente della Repubblica per aver illustrato la Patria con altissimi meriti in campo sociale, scientifico, artistico o letterario.</p>
+                        <p>La sede del Senato è il maestoso <strong>Palazzo Madama</strong> a Roma. Anche il Senato partecipa pienamente alla formazione delle leggi e al controllo sul Governo, garantendo una riflessione più ampia e ponderata sui processi decisionali.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <p>Entrambe le Camere esercitano la funzione legislativa, votando le leggi e approvando la fiducia al Governo. La loro composizione diversificata e i requisiti di età differenti per l'elettorato attivo e passivo contribuiscono a bilanciare le diverse prospettive all'interno del processo democratico.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Presidente Page -->
+        <section id="presidente" class="page">
+            <div class="page-header">
+                <h2>Il Presidente della Repubblica: Garante dell'Unità Nazionale</h2>
+            </div>
+            <div class="page-content">
+                <div class="card">
+                    <p>Il Presidente della Repubblica è la più alta carica dello Stato italiano, figura di garanzia e custode della Costituzione. È il simbolo dell'unità nazionale e rappresenta lo Stato all'interno e all'estero.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Capo dello Stato</h3>
+                    <p>Il Presidente della Repubblica incarna l'unità nazionale, svolgendo un ruolo <strong>super partes</strong> rispetto agli schieramenti politici. È il garante della Costituzione e del buon funzionamento delle istituzioni democratiche, intervenendo nei momenti di crisi per assicurare la continuità dello Stato.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Funzioni Primarie</h3>
+                    <p>Le sue funzioni sono molteplici e di alto valore istituzionale:</p>
+                    <ul>
+                        <li>Promulgazione delle leggi approvate dal Parlamento</li>
+                        <li>Nomina del Presidente del Consiglio dei Ministri</li>
+                        <li>Rappresentanza dello Stato nei rapporti internazionali</li>
+                        <li>Concessione della grazia e commutazione delle pene</li>
+                        <li>Presidenza del Consiglio Superiore della Magistratura e del Consiglio Supremo di Difesa</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Modalità di Elezione</h3>
+                    <p>Il Presidente della Repubblica è eletto dal Parlamento in seduta comune, integrato da delegati regionali, in uno scrutinio segreto. Il mandato dura <strong>sette anni</strong>, garantendo una stabilità necessaria per esercitare un ruolo di equilibrio e moderazione, al di là delle congiunture politiche.</p>
+                    <p>La figura del Presidente è cruciale per la salvaguardia dei valori costituzionali e la continuità democratica, agendo come arbitro imparziale e promotore del dialogo tra le diverse forze politiche e sociali del Paese.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Governo Page -->
+        <section id="governo" class="page">
+            <div class="page-header">
+                <h2>Il Governo: L'Esecutivo della Repubblica</h2>
+            </div>
+            <div class="page-content">
+                <div class="card">
+                    <p>Il Governo è l'organo che detiene il <strong>potere esecutivo</strong> e l'indirizzo politico dello Stato. La sua azione è volta a tradurre in pratica le politiche pubbliche, gestendo l'amministrazione e promuovendo l'attuazione delle leggi. Si compone principalmente del Presidente del Consiglio e dei Ministri, che insieme formano il Consiglio dei Ministri.</p>
+                </div>
+                
+                <div class="two-columns">
+                    <div class="card">
+                        <h3>Consiglio dei Ministri</h3>
+                        <p>Il Consiglio dei Ministri è l'organo collegiale che riunisce il Presidente del Consiglio e tutti i Ministri. È qui che vengono approvati i principali atti normativi del Governo:</p>
+                        <ul>
+                            <li>Disegni di legge da presentare al Parlamento</li>
+                            <li>Decreti legislativi (atti con forza di legge delegata dal Parlamento)</li>
+                            <li>Decreti-legge (atti con forza di legge adottati in casi di necessità e urgenza)</li>
+                        </ul>
+                        <p>Il Consiglio dei Ministri decide le linee guida della politica interna ed estera, la definizione del bilancio statale e la gestione delle emergenze nazionali.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Presidente del Consiglio dei Ministri</h3>
+                        <p>Il Presidente del Consiglio è la figura chiave del Governo italiano. Nominato dal Presidente della Repubblica, ha il compito di:</p>
+                        <ul>
+                            <li>Dirigere la politica generale del Governo</li>
+                            <li>Promuovere e coordinare l'attività dei Ministri</li>
+                            <li>Mantenere l'unità di indirizzo politico e amministrativo</li>
+                        </ul>
+                        <p>È responsabile della politica del Governo e funge da <em>primus inter pares</em> rispetto agli altri Ministri.</p>
+                    </div>
+                </div>
+                
+                <div class="card red-accent">
+                    <p><strong>Il Governo, per esercitare le sue funzioni, deve ottenere la fiducia delle due Camere del Parlamento.</strong> Questo legame fiduciario è un pilastro del sistema parlamentare italiano, garantendo che l'esecutivo risponda del proprio operato al corpo legislativo, espressione della volontà popolare.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Magistratura Page -->
+        <section id="magistratura" class="page">
+            <div class="page-header">
+                <h2>La Magistratura: Garante della Legge e dei Diritti</h2>
+            </div>
+            <div class="page-content">
+                <div class="card">
+                    <p>La Magistratura è un ordine <strong>autonomo e indipendente</strong> da ogni altro potere, come sancito dalla Costituzione italiana. Essa è preposta all'applicazione della legge e alla tutela dei diritti, garantendo la giustizia e la legalità in ogni ambito della vita sociale. Si articola in diversi rami con competenze specifiche.</p>
+                </div>
+                
+                <div class="two-columns">
+                    <div class="card">
+                        <h3>Magistratura Ordinaria</h3>
+                        <p>È il ramo della giustizia che giudica in materia civile e penale. Attraverso organi come i Tribunali, le Corti d'Appello e la Suprema Corte di Cassazione, la magistratura ordinaria assicura l'applicazione delle leggi a tutela dei cittadini e della società, risolvendo controversie tra privati e accertando la responsabilità penale.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Magistratura Amministrativa</h3>
+                        <p>Questo ramo si occupa delle controversie tra i cittadini e la pubblica amministrazione. È strutturata sui Tribunali Amministrativi Regionali (TAR) in primo grado e sul Consiglio di Stato in grado di appello. Il suo compito è garantire la legittimità dell'azione amministrativa, tutelando gli interessi legittimi dei privati contro atti illegittimi della pubblica amministrazione.</p>
+                    </div>
+                </div>
+                
+                <div class="card red-accent">
+                    <h3>Corte Costituzionale</h3>
+                    <p>Organo di fondamentale importanza, la Corte Costituzionale è il <strong>garante supremo del rispetto della Costituzione</strong>. Essa:</p>
+                    <ul>
+                        <li>Giudica sulla legittimità costituzionale delle leggi e degli atti aventi forza di legge</li>
+                        <li>Risolve i conflitti di attribuzione tra i poteri dello Stato e tra Stato e Regioni</li>
+                        <li>Decide sulle accuse promosse contro il Presidente della Repubblica</li>
+                    </ul>
+                    <p>È la custode dei principi fondamentali su cui si regge l'intera Repubblica.</p>
+                </div>
+                
+                <div class="card">
+                    <p>L'indipendenza della magistratura è tutelata da specifici principi costituzionali, come l'inamovibilità dei giudici e la previsione di un organo di autogoverno, il <strong>Consiglio Superiore della Magistratura (CSM)</strong>, che ne garantisce l'autonomia rispetto agli altri poteri dello Stato.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Autonomie Page -->
+        <section id="autonomie" class="page">
+            <div class="page-header">
+                <h2>Le Autonomie Territoriali: Regioni, Province e Comuni</h2>
+            </div>
+            <div class="page-content">
+                <div class="card">
+                    <p>Il <strong>decentramento amministrativo</strong> è un pilastro fondamentale dello Stato italiano, che riconosce e promuove le autonomie locali. Regioni, Province e Comuni sono enti dotati di proprie competenze e funzioni, che contribuiscono a una gestione più efficiente e vicina alle esigenze dei cittadini.</p>
+                </div>
+                
+                <div class="institution-grid">
+                    <div class="card">
+                        <h3>Regioni</h3>
+                        <p>Le Regioni sono <strong>20</strong> in Italia, di cui <strong>5 a statuto speciale</strong> (Friuli-Venezia Giulia, Sardegna, Sicilia, Trentino-Alto Adige/Südtirol, Valle d'Aosta).</p>
+                        <p>Esercitano ampie competenze legislative e amministrative su materie come la sanità, l'istruzione professionale, il turismo, i trasporti locali e la gestione del territorio. Hanno autonomia statutaria, legislativa, amministrativa e finanziaria.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Province</h3>
+                        <p>Le Province hanno funzioni amministrative intermedie tra i Comuni e le Regioni. Si occupano di coordinamento territoriale, pianificazione dei trasporti provinciali, gestione della rete stradale e dell'edilizia scolastica superiore.</p>
+                        <p>In alcune aree, in seguito a riforme, sono state sostituite da Città Metropolitane o altri enti di area vasta, con l'obiettivo di razionalizzare la governance territoriale.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Comuni</h3>
+                        <p>I Comuni rappresentano l'unità base dell'amministrazione locale, gli enti più vicini ai cittadini. Gestiscono servizi essenziali come:</p>
+                        <ul>
+                            <li>Anagrafe e stato civile</li>
+                            <li>Edilizia residenziale</li>
+                            <li>Trasporti pubblici locali</li>
+                            <li>Raccolta dei rifiuti</li>
+                            <li>Pianificazione urbana</li>
+                        </ul>
+                        <p>Sono autonomi nell'organizzazione e nella gestione dei propri servizi, sempre nel rispetto della legge e dei principi costituzionali.</p>
+                    </div>
+                </div>
+                
+                <div class="card red-accent">
+                    <p>Questa articolazione territoriale mira a favorire una maggiore partecipazione dei cittadini alla vita pubblica e una più efficace erogazione dei servizi, adattandosi alle specificità e alle diverse realtà del Paese.</p>
+                    <p>La Costituzione riconosce il <strong>principio di sussidiarietà</strong>, in base al quale le funzioni amministrative sono attribuite al livello di governo più vicino ai cittadini, a meno che non sia necessario un esercizio unitario per esigenze di dimensione o efficienza.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Altri Organi Page -->
+        <section id="altri-organi" class="page">
+            <div class="page-header">
+                <h2>Altri Organi Fondamentali dello Stato</h2>
+            </div>
+            <div class="page-content">
+                <div class="card">
+                    <p>Oltre ai pilastri del potere legislativo, esecutivo e giudiziario, l'ordinamento italiano prevede una serie di altri organi di rilevanza costituzionale, che svolgono funzioni di controllo, consulenza e garanzia, contribuendo al corretto funzionamento e all'equilibrio del sistema statale.</p>
+                </div>
+                
+                <div class="two-columns">
+                    <div class="card">
+                        <h3>Corte dei Conti</h3>
+                        <p>La Corte dei Conti è un organo di controllo e giurisdizionale. Svolge una funzione cruciale di:</p>
+                        <ul>
+                            <li>Controllo preventivo di legittimità sugli atti del Governo</li>
+                            <li>Controllo successivo sulla gestione del bilancio dello Stato e degli enti pubblici</li>
+                        </ul>
+                        <p>Il suo compito è verificare la regolarità finanziaria e la sana gestione delle risorse pubbliche. Ha anche funzioni giurisdizionali in materia di responsabilità amministrativa e contabile, giudicando i funzionari pubblici per danni erariali causati da dolo o colpa grave.</p>
+                        <p>La Corte dei Conti è un baluardo a tutela della finanza pubblica e della trasparenza amministrativa, assicurando che le risorse dei contribuenti siano utilizzate in modo appropriato ed efficiente.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Consiglio di Stato</h3>
+                        <p>Il Consiglio di Stato è al tempo stesso un organo di consulenza giuridico-amministrativa per il Governo e la massima autorità della giustizia amministrativa.</p>
+                        <p>Come organo consultivo, fornisce pareri su disegni di legge e su altri atti normativi, contribuendo a garantire la legittimità e la coerenza delle disposizioni governative.</p>
+                        <p>Come organo giurisdizionale, è il giudice di appello delle decisioni dei TAR, assicurando un ulteriore grado di tutela contro gli atti illegittimi della pubblica amministrazione.</p>
+                        <p>La sua duplice funzione lo rende un attore centrale nella salvaguardia della legalità amministrativa e nella protezione dei diritti dei cittadini nei confronti dello Stato e degli enti pubblici.</p>
+                    </div>
+                </div>
+                
+                <div class="card red-accent">
+                    <p>Questi organi, pur non rientrando nella classica tripartizione dei poteri, sono essenziali per il bilanciamento e l'efficacia del sistema democratico italiano, assicurando che l'azione statale sia sempre ispirata a principi di legalità, trasparenza e buona amministrazione.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusioni Page -->
+        <section id="conclusioni" class="page">
+            <div class="page-header">
+                <h2>Conclusioni: Un Sistema Complesso e Dinamico</h2>
+            </div>
+            <div class="page-content">
+                <div class="card">
+                    <p>In sintesi, le istituzioni dello Stato italiano rappresentano un sistema complesso ma finemente bilanciato, progettato per garantire un equilibrio tra i poteri e il rispetto dei principi democratici.</p>
+                    
+                    <p>Ogni organo, dal Parlamento al Presidente della Repubblica, dal Governo alla Magistratura, fino alle autonomie locali e agli organi di controllo, svolge un ruolo insostituibile nella vita della Nazione.</p>
+                    
+                    <p>L'articolazione dei poteri, il bicameralismo, la figura del Presidente della Repubblica come garante super partes, l'indipendenza della magistratura e il riconoscimento delle autonomie territoriali sono tutti elementi che concorrono a salvaguardare la Costituzione e a tutelare i diritti fondamentali dei cittadini.</p>
+                    
+                    <p>Questo modello riflette un impegno costante verso il principio democratico e il decentramento amministrativo, garantendo un funzionamento armonioso e partecipativo dell'intero sistema statale.</p>
+                </div>
+                
+                <div class="card red-accent">
+                    <p>Comprendere queste istituzioni è fondamentale per ogni cittadino che desideri partecipare attivamente alla vita democratica, esercitando i propri diritti e doveri con piena consapevolezza.</p>
+                    
+                    <p>Il sistema italiano, pur con le sue sfide e evoluzioni, resta un esempio di democrazia costituzionale fondata sui valori di libertà, uguaglianza e giustizia sociale.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="flag-stripes">
+                    <div class="stripe green"></div>
+                    <div class="stripe white"></div>
+                    <div class="stripe red"></div>
+                </div>
+                <h3>Istituzioni Italiane</h3>
+            </div>
+            <div class="footer-info">
+                <p>Sito informativo sulle Istituzioni dello Stato Italiano</p>
+                <p>Fonte: Documento "Le Istituzioni dello Stato Italiano"</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Gestione della navigazione tra pagine
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+            
+            // Funzione per mostrare una pagina specifica
+            function showPage(pageId) {
+                // Nascondi tutte le pagine
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Mostra la pagina richiesta
+                const targetPage = document.getElementById(pageId);
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                }
+                
+                // Aggiorna i link di navigazione
+                navLinks.forEach(link => {
+                    if (link.getAttribute('data-page') === pageId) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Aggiungi event listener a tutti i link di navigazione
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                    
+                    // Scrolla verso l'alto della pagina
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+            
+            // Mostra la home page di default
+            showPage('home');
+        });
+    </script>
+</body>
+</html>
